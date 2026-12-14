@@ -86,3 +86,38 @@ Merge Sort'un zaman karmaşıklığı **$O(n \log n)$**'dir. Dizi her adımda ik
 * **Average Case (Ortalama Durum):** $O(n \log n)$
 * **Worst Case (En Kötü Durum):** $O(n \log n)$
 * **Space Complexity (Bellek Karmaşıklığı):** $O(n)$ (Birleştirme işlemleri için geçici bellek alanı gerektirir.)
+
+
+# Binary Search Tree Projesi
+
+Binary Search Tree (İkili Arama Ağacı) kuralına göre her düğüm için; kendisinden **küçük** değerler **soluna**, kendisinden **büyük** değerler **sağına** eklenir.
+
+### `[7, 5, 1, 8, 3, 6, 0, 9, 4, 2]` Dizisinin BST Aşamaları
+
+* **1. Eleman (7):** Ağaç boş olduğu için **root (kök) 7**'dir.
+* **2. Eleman (5):** `5 < 7` olduğu için root'un (7'nin) **solunda** bulunur.
+* **3. Eleman (1):** `1 < 7` (sola gider) ve `1 < 5` olduğu için 5'in **solunda** bulunur.
+* **4. Eleman (8):** `8 > 7` olduğu için root'un (7'nin) **sağında** bulunur.
+* **5. Eleman (3):** `3 < 7` (sol), `3 < 5` (sol), `3 > 1` olduğu için 1'in **sağında** bulunur.
+* **6. Eleman (6):** `6 < 7` (sol), `6 > 5` olduğu için 5'in **sağında** bulunur.
+* **7. Eleman (0):** `0 < 7` (sol), `0 < 5` (sol), `0 < 1` olduğu için 1'in **solunda** bulunur.
+* **8. Eleman (9):** `9 > 7` (sağ), `9 > 8` olduğu için 8'in **sağında** bulunur.
+* **9. Eleman (4):** `4 < 7` (sol), `4 < 5` (sol), `4 > 1` (sağ), `4 > 3` olduğu için 3'ün **sağında** bulunur.
+* **10. Eleman (2):** `2 < 7` (sol), `2 < 5` (sol), `2 > 1` (sağ), `2 < 3` olduğu için 3'ün **solunda** bulunur.
+
+---
+
+### Ağacın Son Görünümü
+
+```text
+          7
+        /   \
+       5     8
+      / \     \
+     1   6     9
+    / \
+   0   3
+      / \
+     2   4
+
+```
