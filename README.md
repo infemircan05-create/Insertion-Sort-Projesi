@@ -47,3 +47,42 @@ Selection Sort (Seçmeli Sıralama), her adımda sıralanmamış kısımdaki en 
 `[2, 3, 4, 8, 7, 9, 5, 15, 6]`
 * **4. Adım:** Kalan `[8, 7, 9, 5, 15, 6]` kısmındaki en küçük eleman (`5`) bulunur ve `8` ile yer değiştirir.
 `[2, 3, 4, 5, 7, 9, 8, 15, 6]`
+
+
+# Merge Sort Projesi
+
+### Merge Sort: `[16, 21, 11, 8, 12, 22]`
+
+Merge Sort (Birleştirmeli Sıralama), **Böl ve Yönet (Divide and Conquer)** yaklaşımını kullanır. Önce diziyi tek elemanlı alt diziler kalana kadar ikiye böler, ardından bu parçaları kendi aralarında sıralayarak geri birleştirir.
+
+#### 1. Bölme Aşamaları (Divide)
+
+* **Başlangıç:** `[16, 21, 11, 8, 12, 22]`
+* **1. Bölme:** Dizi ortadan ikiye ayrılır.
+`[16, 21, 11]` ve `[8, 12, 22]`
+* **2. Bölme:** Her iki parça tekrar ikiye ayrılır.
+`[16, 21]` , `[11]` ve `[8, 12]` , `[22]`
+* **3. Bölme:** İki elemanlı gruplar tek eleman kalana kadar ayrılır.
+`[16]` , `[21]` , `[11]` , `[8]` , `[12]` , `[22]`
+
+---
+
+#### 2. Birleştirme Aşamaları (Conquer / Merge)
+
+* **1. Birleştirme:** Tekli elemanlar ikili gruplar halinde sıralanarak birleştirilir.
+`[16, 21]` , `[11]` ve `[8, 12]` , `[22]`
+* **2. Birleştirme:** Gruplar tekrar kendi aralarında sıralanarak üçlü dizilere dönüştürülür.
+`[11, 16, 21]` ve `[8, 12, 22]`
+* **3. Birleştirme (Sonuç):** İki sıralı alt dizi karşılaştırılarak tek bir sıralı dizi elde edilir.
+`[8, 11, 12, 16, 21, 22]`
+
+---
+
+#### Big-O Gösterimi
+
+Merge Sort'un zaman karmaşıklığı **$O(n \log n)$**'dir. Dizi her adımda ikiye bölündüğü için $\log_2 n$ derinliğinde bölme işlemi yapılır ve her seviyede $n$ adet eleman karşılaştırılarak birleştirilir.
+
+* **Best Case (En İyi Durum):** $O(n \log n)$
+* **Average Case (Ortalama Durum):** $O(n \log n)$
+* **Worst Case (En Kötü Durum):** $O(n \log n)$
+* **Space Complexity (Bellek Karmaşıklığı):** $O(n)$ (Birleştirme işlemleri için geçici bellek alanı gerektirir.)
